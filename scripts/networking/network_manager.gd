@@ -6,6 +6,15 @@ const MAX_CLIENTS: int = 1
 
 #Variables
 var peer = ENetMultiplayerPeer.new()
+var host_role: Role = Role.NONE
+var client_role: Role = Role.NONE
+
+#Enums
+enum Role {
+    NONE,
+    OPERATOR,
+    EXPLORER
+}
 
 #Func when your the host!
 func host_game():
@@ -14,6 +23,7 @@ func host_game():
 	if error == OK:
 		multiplayer.multiplayer_peer = peer
 		print("Server started :D The Peer ID: ", multiplayer.get_unique_id())
+		get_tree().change_scene_to_file("res://scenes/ui/lobby.tscn")
 	else:
 		print(error)
 
@@ -27,6 +37,17 @@ func join_game(address: String):
 	else:
 		print(error)
 
+#Func for choosing what you wanna be!!
+func select_role(selected_role: Role):
+	if not multiplayer.is_server():
+		return
+	host_role = selected_role
+	if host_role == Role.EXPLORER:
+		client_role = Role.OPERATOR
+	elif host_role == Role.OPERATOR:
+		client_role = Role.EXPLORER
+	print(client_role, " ", host_role)
+
 #Logs
 func _on_peer_connected(id: int):
 	print("Player connected! ID: ", id)
@@ -36,7 +57,7 @@ func _on_peer_disconnected(id: int):
 
 func _connected_to_server():
 	print("Connected to Server " + str(multiplayer.get_unique_id()) + " Successfully!")
-
+	get_tree().change_scene_to_file("res://scenes/ui/lobby.tscn")
 func _failed_connection():
 	print("Failed to Connect to Server...")
 

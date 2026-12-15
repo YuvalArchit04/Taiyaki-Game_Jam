@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ciexqy8giqetg"]
+
+[ext_resource type="Script" uid="uid://bduc8luuek6ou" path="res://scripts/lobby.gd" id="1_6oakf"]
+
+[node name="Control" type="Control" unique_id=1147098372]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6oakf")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=983503762]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1067174560]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=897913894]
+layout_mode = 2
+text = "Mutual Signal"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1826964660]
+layout_mode = 2
+text = "Waiting For Another Player.."
+
+[node name="OperatorButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=422401948]
+layout_mode = 2
+text = "Play as Operator"
+
+[node name="ExplorerButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1210632394]
+layout_mode = 2
+text = "Play as Explorer"
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=364258899]
+layout_mode = 2
+text = "Start Game"
