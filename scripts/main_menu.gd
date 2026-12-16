@@ -11,7 +11,6 @@ func game_join_pressed():
 	NetworkManager.join_game(address_input.text)
 	
 
-
 func _ready():
 	game_host.pressed.connect(game_host_pressed)
 	game_join.pressed.connect(game_join_pressed)

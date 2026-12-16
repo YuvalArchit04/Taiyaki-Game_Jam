@@ -1,5 +1,8 @@
 extends Node
 
+#Signals
+signal roles_updated
+
 #Constants
 const PORT: int = 7000
 const MAX_CLIENTS: int = 1
@@ -15,6 +18,14 @@ enum Role {
     OPERATOR,
     EXPLORER
 }
+
+#rpc and the func using it
+@rpc("authority", "call_remote", "reliable")
+func sync_roles(new_host_role: Role, new_client_role: Role):
+	host_role = new_host_role
+	client_role = new_client_role
+	print("Host: ", host_role, " | Client: ", client_role)
+	roles_updated.emit()
 
 #Func when your the host!
 func host_game():
@@ -46,21 +57,25 @@ func select_role(selected_role: Role):
 		client_role = Role.OPERATOR
 	elif host_role == Role.OPERATOR:
 		client_role = Role.EXPLORER
-	print(client_role, " ", host_role)
+	print("Host: ", host_role, " | Client: ", client_role)
+	if not multiplayer.get_peers().is_empty():
+		sync_roles.rpc(host_role, client_role)
+	roles_updated.emit()
 
 #Logs
 func _on_peer_connected(id: int):
 	print("Player connected! ID: ", id)
-
+	if multiplayer.is_server():
+		sync_roles.rpc_id(id, host_role, client_role)
 func _on_peer_disconnected(id: int):
 	print("Player disconnected :< ID: ", id)
-
 func _connected_to_server():
 	print("Connected to Server " + str(multiplayer.get_unique_id()) + " Successfully!")
 	get_tree().change_scene_to_file("res://scenes/ui/lobby.tscn")
 func _failed_connection():
 	print("Failed to Connect to Server...")
 
+#When the script is ready(runs once)
 func _ready():
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
