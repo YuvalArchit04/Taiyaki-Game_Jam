@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://kp63semv81jl"]
+
+[ext_resource type="Texture2D" uid="uid://chcau70see5a0" path="res://icon.svg" id="1_njld0"]
+[ext_resource type="Script" uid="uid://ctdorso3wqxkv" path="res://scripts/explorer.gd" id="1_wsiob"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wsiob"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Explorer" type="CharacterBody2D" unique_id=1154864805]
+script = ExtResource("1_wsiob")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1357888628]
+position = Vector2(259, 132)
+texture = ExtResource("1_njld0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=357953110]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=788266519]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1127264029]
+replication_config = SubResource("SceneReplicationConfig_wsiob")

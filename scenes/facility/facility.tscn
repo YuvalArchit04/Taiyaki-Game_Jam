@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://smvfwqie1d7j"]
+
+[ext_resource type="PackedScene" uid="uid://kp63semv81jl" path="res://scenes/explorer/explorer.tscn" id="1_k58tl"]
+
+[node name="Facility" type="Node2D" unique_id=710572660]
+
+[node name="Label" type="Label" parent="." unique_id=1544051192]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 591.0
+offset_top = 340.0
+offset_right = 698.0
+offset_bottom = 363.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Game Started"
+
+[node name="Explorer" parent="." unique_id=1154864805 instance=ExtResource("1_k58tl")]
+position = Vector2(265, 136)

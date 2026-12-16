@@ -11,6 +11,7 @@ const MAX_CLIENTS: int = 1
 var peer = ENetMultiplayerPeer.new()
 var host_role: Role = Role.NONE
 var client_role: Role = Role.NONE
+var client_id: int = 0
 
 #Enums
 enum Role {
@@ -19,13 +20,17 @@ enum Role {
     EXPLORER
 }
 
-#rpc and the func using it
+#rpcs and the funcs using it
 @rpc("authority", "call_remote", "reliable")
 func sync_roles(new_host_role: Role, new_client_role: Role):
 	host_role = new_host_role
 	client_role = new_client_role
 	print("Host: ", host_role, " | Client: ", client_role)
 	roles_updated.emit()
+
+@rpc("authority", "call_local", "reliable")
+func load_game():
+	get_tree().change_scene_to_file("res://scenes/facility/facility.tscn")
 
 #Func when your the host!
 func host_game():
@@ -62,15 +67,25 @@ func select_role(selected_role: Role):
 		sync_roles.rpc(host_role, client_role)
 	roles_updated.emit()
 
+#Func for starting game YASS
+func start_game():
+	if not multiplayer.is_server() or multiplayer.get_peers().is_empty() or host_role == Role.NONE or client_role == Role.NONE:
+		return
+	else:
+		load_game.rpc()
+
+
 #Logs
 func _on_peer_connected(id: int):
 	print("Player connected! ID: ", id)
 	if multiplayer.is_server():
 		sync_roles.rpc_id(id, host_role, client_role)
+		client_id = multiplayer.get_peers()[0]
 func _on_peer_disconnected(id: int):
 	print("Player disconnected :< ID: ", id)
 func _connected_to_server():
-	print("Connected to Server " + str(multiplayer.get_unique_id()) + " Successfully!")
+	client_id = multiplayer.get_unique_id()
+	print("Connected to Server " + str(client_id) + " Successfully!")
 	get_tree().change_scene_to_file("res://scenes/ui/lobby.tscn")
 func _failed_connection():
 	print("Failed to Connect to Server...")
