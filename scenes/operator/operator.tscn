@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cxq5ovglsch6n"]
 
 [ext_resource type="Script" uid="uid://c8okup5ohueki" path="res://scripts/operator.gd" id="1_aqvou"]
+[ext_resource type="Material" uid="uid://i85gjboetcqj" path="res://new_shader_material.tres" id="2_57ntu"]
 
 [node name="Operator" type="Control" unique_id=1428395082]
 layout_mode = 3
@@ -42,6 +43,16 @@ size = Vector2i(640, 360)
 render_target_update_mode = 4
 
 [node name="CCTVCamera" type="Camera2D" parent="MainMonitor/CCTVViewport" unique_id=1282344871]
+
+[node name="StaticOverlay" type="ColorRect" parent="." unique_id=1876103128]
+visible = false
+material = ExtResource("2_57ntu")
+layout_mode = 0
+offset_left = 104.0
+offset_top = 88.0
+offset_right = 744.0
+offset_bottom = 448.0
+mouse_filter = 2
 
 [node name="CameraSelector" type="VBoxContainer" parent="." unique_id=1157947441]
 layout_mode = 0

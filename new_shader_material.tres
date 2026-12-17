@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://i85gjboetcqj"]
+
+[ext_resource type="Shader" uid="uid://cssgmreli517d" path="res://assets/shaders/cctv_static.gdshader" id="1_50bgh"]
+
+[resource]
+shader = ExtResource("1_50bgh")

@@ -5,11 +5,16 @@ extends Control
 @onready var cctv_camera: Camera2D = $MainMonitor/CCTVViewport/CCTVCamera
 @onready var cctv_positions: Node2D = $"../../CCTVPositions"
 @onready var camera_selector: VBoxContainer = $CameraSelector
+@onready var static_overlay: ColorRect = $StaticOverlay
+
 
 #Switch cams very important!
 func switch_camera(marker: Marker2D):
+	static_overlay.visible = true
 	cctv_camera.global_position = marker.global_position
 	cctv_camera.force_update_scroll()
+	await get_tree().create_timer(0.2).timeout
+	static_overlay.visible = false
 
 func _ready():
 	visible = NetworkManager.get_local_role() == NetworkManager.Role.OPERATOR
@@ -17,7 +22,8 @@ func _ready():
 	if visible:
 		cctv_viewport.world_2d = get_viewport().world_2d
 		cctv_camera.make_current()
-		switch_camera(cctv_positions.get_node("Camera01"))
+		cctv_camera.global_position = cctv_positions.get_node("Camera01").global_position
+		cctv_camera.force_update_scroll()
 		camera_selector.get_node("Camera01Button").pressed.connect(
 			switch_camera.bind(cctv_positions.get_node("Camera01"))
 		)
