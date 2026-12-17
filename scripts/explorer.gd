@@ -22,5 +22,3 @@ func _physics_process(_delta):
 	velocity = direction * speed
 
 	move_and_slide()
-	if direction != Vector2.ZERO:
-		print("Direction: ", direction, " | Position: ", global_position)

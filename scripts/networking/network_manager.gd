@@ -74,6 +74,12 @@ func start_game():
 	else:
 		load_game.rpc()
 
+#Func for chking what role you got yeaa
+func get_local_role():
+	if multiplayer.is_server():
+		return host_role
+	else:
+		return client_role
 
 #Logs
 func _on_peer_connected(id: int):

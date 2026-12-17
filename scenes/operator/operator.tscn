@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cxq5ovglsch6n"]
+
+[ext_resource type="Script" uid="uid://c8okup5ohueki" path="res://scripts/operator.gd" id="1_aqvou"]
+
+[node name="Operator" type="Control" unique_id=1428395082]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_aqvou")
+
+[node name="Background" type="ColorRect" parent="." unique_id=3879011]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.19913352, 0.19913352, 0.19913352, 1)
+
+[node name="MainMonitor" type="SubViewportContainer" parent="." unique_id=966955660]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -536.0
+offset_top = -272.0
+offset_right = 104.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="CCTVViewport" type="SubViewport" parent="MainMonitor" unique_id=1273392118]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="CCTVCamera" type="Camera2D" parent="MainMonitor/CCTVViewport" unique_id=1282344871]
+
+[node name="CameraSelector" type="VBoxContainer" parent="." unique_id=1157947441]
+layout_mode = 0
+offset_left = 806.0
+offset_top = 91.0
+offset_right = 955.0
+offset_bottom = 448.0
+
+[node name="Camera01Button" type="Button" parent="CameraSelector" unique_id=551068541]
+layout_mode = 2
+text = "CAM 01"
+
+[node name="Camera02Button" type="Button" parent="CameraSelector" unique_id=1966014586]
+layout_mode = 2
+text = "CAM 02"
+
+[node name="Camera03Button" type="Button" parent="CameraSelector" unique_id=513276102]
+layout_mode = 2
+text = "CAM 03"
