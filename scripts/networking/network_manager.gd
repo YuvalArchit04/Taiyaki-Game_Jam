@@ -81,6 +81,15 @@ func get_local_role():
 	else:
 		return client_role
 
+#Func for checking player role
+func get_peer_role(peer_id: int) -> Role:
+	if peer_id == 1:
+		return host_role
+	elif peer_id == client_id:
+		return client_role
+
+	return Role.NONE
+
 #Logs
 func _on_peer_connected(id: int):
 	print("Player connected! ID: ", id)

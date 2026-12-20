@@ -2,6 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://kp63semv81jl" path="res://scenes/explorer/explorer.tscn" id="1_k58tl"]
 [ext_resource type="PackedScene" uid="uid://cxq5ovglsch6n" path="res://scenes/operator/operator.tscn" id="2_havxk"]
+[ext_resource type="Script" uid="uid://b6ig731bo2lj7" path="res://scripts/explorer_layer.gd" id="3_a63ks"]
+[ext_resource type="Shader" uid="uid://d3wveu77f2481" path="res://scenes/facility/explorer_vision.gdshader" id="4_sk6s6"]
+[ext_resource type="PackedScene" uid="uid://cyfsavjwcp86d" path="res://scenes/Interactables/door.tscn" id="5_ahbno"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sk6s6"]
+shader = ExtResource("4_sk6s6")
+shader_parameter/radius = 0.15
+shader_parameter/softness = 0.05
 
 [node name="Facility" type="Node2D" unique_id=710572660]
 
@@ -20,10 +28,6 @@ text = "Game Started"
 [node name="Explorer" parent="." unique_id=1154864805 instance=ExtResource("1_k58tl")]
 position = Vector2(265, 136)
 
-[node name="OperatorLayer" type="CanvasLayer" parent="." unique_id=1297823322]
-
-[node name="Operator" parent="OperatorLayer" unique_id=1428395082 instance=ExtResource("2_havxk")]
-
 [node name="CCTVPositions" type="Node2D" parent="." unique_id=805717337]
 
 [node name="Camera01" type="Marker2D" parent="CCTVPositions" unique_id=353753789]
@@ -32,3 +36,24 @@ position = Vector2(265, 136)
 
 [node name="Camera03" type="Marker2D" parent="CCTVPositions" unique_id=2093016288]
 position = Vector2(1012, 506)
+
+[node name="OperatorLayer" type="CanvasLayer" parent="." unique_id=1297823322]
+
+[node name="Operator" parent="OperatorLayer" unique_id=1428395082 instance=ExtResource("2_havxk")]
+
+[node name="ExplorerLayer" type="CanvasLayer" parent="." unique_id=1950620017]
+layer = 2
+script = ExtResource("3_a63ks")
+
+[node name="DarknessOverlay" type="ColorRect" parent="ExplorerLayer" unique_id=331061084]
+material = SubResource("ShaderMaterial_sk6s6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="StaticBody2D" parent="." unique_id=487591499 instance=ExtResource("5_ahbno")]
+position = Vector2(711, 416)

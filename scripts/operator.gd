@@ -1,11 +1,11 @@
 extends Control
 
 #@onreadys
-@onready var cctv_viewport: SubViewport = $MainMonitor/CCTVViewport
-@onready var cctv_camera: Camera2D = $MainMonitor/CCTVViewport/CCTVCamera
+@onready var cctv_viewport: SubViewport = $Workstation/MainMonitor/CCTVViewport
+@onready var cctv_camera: Camera2D = $Workstation/MainMonitor/CCTVViewport/CCTVCamera
 @onready var cctv_positions: Node2D = $"../../CCTVPositions"
-@onready var camera_selector: VBoxContainer = $CameraSelector
-@onready var static_overlay: ColorRect = $StaticOverlay
+@onready var camera_selector: VBoxContainer = $Workstation/CameraSelector
+@onready var static_overlay: ColorRect = $Workstation/StaticOverlay
 
 
 #Switch cams very important!
