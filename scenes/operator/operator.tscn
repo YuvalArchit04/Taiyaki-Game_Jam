@@ -79,11 +79,28 @@ text = "CAM 02"
 layout_mode = 2
 text = "CAM 03"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Workstation" unique_id=1854534098]
+[node name="PowerLabel" type="Label" parent="Workstation" unique_id=875539239]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 841.0
+offset_top = 289.0
+offset_right = 916.0
+offset_bottom = 312.0
+text = "POWER: 0"
 
-[node name="Door01Button" type="Button" parent="Workstation/VBoxContainer" unique_id=878275260]
+[node name="DoorControls" type="VBoxContainer" parent="Workstation" unique_id=1854534098]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 805.44
+offset_top = 228.035
+offset_right = 915.44006
+offset_bottom = 259.03503
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Door01Button" type="Button" parent="Workstation/DoorControls" unique_id=878275260]
 layout_mode = 2
 text = "Open Door 1 "

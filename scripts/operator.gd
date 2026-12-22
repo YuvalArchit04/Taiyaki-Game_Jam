@@ -6,6 +6,8 @@ extends Control
 @onready var cctv_positions: Node2D = $"../../CCTVPositions"
 @onready var camera_selector: VBoxContainer = $Workstation/CameraSelector
 @onready var static_overlay: ColorRect = $Workstation/StaticOverlay
+@onready var power_label: Label = $Workstation/PowerLabel
+@onready var 
 
 
 #Switch cams very important!
@@ -35,3 +37,5 @@ func _ready():
 		)
 	else:
 		cctv_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+	power_label.text = "Power: " + str(GameManager.power)

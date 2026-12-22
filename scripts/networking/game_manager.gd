@@ -15,7 +15,7 @@ func add_power(amount: int):
 
     if amount <=0:
         return
-
+        
     sync_power.rpc(power + amount)
 
 
